@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h3 class="mb-4" style="color: #F36F38;">{{ action }} Product</h3>
+
+<form method="post" class="p-4" 
+      style="background: linear-gradient(145deg, #582841, #2B1E2F); border-radius: 0.5rem; color: #fff;">
+    {{ form.hidden_tag() }}
+
+    <div class="mb-3">
+        {{ form.sku.label(class="form-label fw-bold", style="color:#F99E4C;") }}
+        {{ form.sku(class="form-control", style="border-radius:0.5rem; background-color:#2B1E2F; color:#fff; border: 1px solid #F36F38;") }}
+    </div>
+
+    <div class="mb-3">
+        {{ form.name.label(class="form-label fw-bold", style="color:#F99E4C;") }}
+        {{ form.name(class="form-control", style="border-radius:0.5rem; background-color:#2B1E2F; color:#fff; border: 1px solid #F36F38;") }}
+    </div>
+
+    <div class="mb-3">
+        {{ form.description.label(class="form-label fw-bold", style="color:#F99E4C;") }}
+        {{ form.description(class="form-control", style="border-radius:0.5rem; background-color:#2B1E2F; color:#fff; border: 1px solid #F36F38;") }}
+    </div>
+
+    <div class="mb-3">
+        {{ form.category_id.label(class="form-label fw-bold", style="color:#F99E4C;") }}
+        {{ form.category_id(class="form-select", style="border-radius:0.5rem; background-color:#2B1E2F; color:#fff; border: 1px solid #F36F38;") }}
+    </div>
+
+    <div class="row">
+        <div class="col mb-3">
+            {{ form.cost_price.label(class="form-label fw-bold", style="color:#F99E4C;") }}
+            {{ form.cost_price(class="form-control", style="border-radius:0.5rem; background-color:#2B1E2F; color:#fff; border: 1px solid #F36F38;") }}
+        </div>
+        <div class="col mb-3">
+            {{ form.selling_price.label(class="form-label fw-bold", style="color:#F99E4C;") }}
+            {{ form.selling_price(class="form-control", style="border-radius:0.5rem; background-color:#2B1E2F; color:#fff; border: 1px solid #F36F38;") }}
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col mb-3">
+            {{ form.quantity.label(class="form-label fw-bold", style="color:#F99E4C;") }}
+            {{ form.quantity(class="form-control", style="border-radius:0.5rem; background-color:#2B1E2F; color:#fff; border: 1px solid #F36F38;") }}
+        </div>
+        <div class="col mb-3">
+            {{ form.reorder_level.label(class="form-label fw-bold", style="color:#F99E4C;") }}
+            {{ form.reorder_level(class="form-control", style="border-radius:0.5rem; background-color:#2B1E2F; color:#fff; border: 1px solid #F36F38;") }}
+        </div>
+    </div>
+
+    <div class="mt-3">
+        {{ form.submit(class="btn btn-gradient") }}
+    </div>
+</form>
+
+<style>
+.btn-gradient {
+    background: linear-gradient(90deg, #CC2A49, #EF4648);
+    color: #fff;
+    border-radius: 0.5rem;
+    font-weight: 700;
+    transition: all 0.2s;
+}
+.btn-gradient:hover {
+    background: linear-gradient(90deg, #EF4648, #CC2A49);
+    color: #fff;
+}
+.form-control:focus, .form-select:focus {
+    border-color: #F36F38;
+    box-shadow: 0 0 0 0.2rem rgba(243,111,56,0.25);
+}
+</style>
+{% endblock %}

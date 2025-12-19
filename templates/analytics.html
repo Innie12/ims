@@ -1,0 +1,155 @@
+{% extends "base.html" %}
+{% block content %}
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+<h3 class="mb-4" style="color:#F36F38; display:flex; align-items:center;">
+  <!-- Analytics icon -->
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#F36F38" viewBox="0 0 24 24" style="margin-right:8px;">
+    <path d="M3 3h2v18H3V3zm5 6h2v12H8V9zm5-4h2v16h-2V5zm5 8h2v8h-2v-8z"/>
+  </svg>
+  Inventory Analytics
+</h3>
+
+<!-- Top Stats Cards -->
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card p-4 text-center" style="background: linear-gradient(135deg, #582841, #2B1E2F); color:#fff;">
+            <h6 style="color:#F99E4C;">Total Inventory Value</h6>
+            <h2 style="color:#CC2A49;">₱{{ "%.2f"|format(total_inventory_value) }}</h2>
+            <small style="color:#ccc;">Cost of all items in stock</small>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-4 text-center" style="background: linear-gradient(135deg, #582841, #2B1E2F); color:#fff;">
+            <h6 style="color:#F99E4C;">Potential Revenue</h6>
+            <h2 style="color:#F36F38;">₱{{ "%.2f"|format(potential_revenue) }}</h2>
+            <small style="color:#ccc;">If all items sold at selling price</small>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card p-4 text-center" style="background: linear-gradient(135deg, #582841, #2B1E2F); color:#fff;">
+            <h6 style="color:#F99E4C;">Potential Profit</h6>
+            <h2 style="color:#EF4648;">₱{{ "%.2f"|format(potential_profit) }}</h2>
+            <small style="color:#ccc;">Revenue minus cost</small>
+        </div>
+    </div>
+</div>
+
+<!-- Category Breakdown -->
+<div class="row mb-4">
+    <div class="col-md-12">
+        <div class="card p-3" style="background: linear-gradient(135deg, #582841, #2B1E2F); color:#fff;">
+            <h5 class="mb-3" style="color:#F36F38; display:flex; align-items:center;">
+              <!-- Box icon -->
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#F36F38" viewBox="0 0 24 24" style="margin-right:6px;">
+                <path d="M3 3h18v6H3V3zm0 8h18v10H3V11z"/>
+              </svg>
+              Stock by Category
+            </h5>
+            <div class="table-responsive">
+                <table class="table table-sm" style="background-color:#212B38; color:#fff; border-radius:0.5rem; overflow:hidden;">
+                    <thead style="background-color:#374658; color:#F99E4C;">
+                        <tr>
+                            <th>Category</th>
+                            <th>Products</th>
+                            <th>Total Items</th>
+                            <th>Value (₱)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for cat in category_data %}
+                        <tr style="border-bottom:1px solid #582841;">
+                            <td><strong>{{ cat.name }}</strong></td>
+                            <td>{{ cat.products_count }}</td>
+                            <td>{{ cat.items }}</td>
+                            <td>{{ "%.2f"|format(cat.value) }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Top Products & Recent Transactions -->
+<div class="row mb-4">
+    <!-- Top Products -->
+    <div class="col-md-6">
+        <div class="card p-3" style="background: linear-gradient(135deg, #582841, #2B1E2F); color:#fff;">
+            <h5 class="mb-3" style="color:#F36F38; display:flex; align-items:center;">
+              <!-- Top icon -->
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#F36F38" viewBox="0 0 24 24" style="margin-right:6px;">
+                <path d="M12 2l6 6h-4v6h-4V8H6l6-6z"/>
+              </svg>
+              Top 5 Products by Stock
+            </h5>
+            <div class="table-responsive">
+                <table class="table table-sm" style="background-color:#212B38; color:#fff; border-radius:0.5rem;">
+                    <thead style="background-color:#374658; color:#F99E4C;">
+                        <tr>
+                            <th>Product</th>
+                            <th>SKU</th>
+                            <th>Quantity</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for p in top_products %}
+                        <tr style="border-bottom:1px solid #582841;">
+                            <td>{{ p.name }}</td>
+                            <td><code style="color:#5AFFE7;">{{ p.sku }}</code></td>
+                            <td>
+                                <span class="badge" style="background: linear-gradient(90deg, #F36F38, #EF4648); color:#212B38;">
+                                    {{ p.quantity }}
+                                </span>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Transactions -->
+    <div class="col-md-6">
+        <div class="card p-3" style="background: linear-gradient(135deg, #582841, #2B1E2F); color:#fff;">
+            <h5 class="mb-3" style="color:#F36F38; display:flex; align-items:center;">
+              <!-- Clipboard icon -->
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#F36F38" viewBox="0 0 24 24" style="margin-right:6px;">
+                <path d="M16 2h-4l-2 2H4v20h16V4h-4l-2-2z"/>
+              </svg>
+              Recent Transactions (Last 10)
+            </h5>
+            <div class="table-responsive">
+                <table class="table table-sm" style="background-color:#212B38; color:#fff; border-radius:0.5rem;">
+                    <thead style="background-color:#374658; color:#F99E4C;">
+                        <tr>
+                            <th>Product</th>
+                            <th>Type</th>
+                            <th>Quantity</th>
+                            <th>Reference</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for txn in recent_txns %}
+                        <tr style="border-bottom:1px solid #582841;">
+                            <td>{{ txn.product.name }}</td>
+                            <td>
+                                <span class="badge" style="background: {{ 'linear-gradient(90deg, #0BC6AB, #5AFFE7)' if txn.transaction_type=='in' else 'linear-gradient(90deg, #CC2A49, #EF4648)' }}; color:#212B38;">
+                                    {{ txn.transaction_type|upper }}
+                                </span>
+                            </td>
+                            <td>{{ txn.quantity }}</td>
+                            <td>{{ txn.reference or '-' }}</td>
+                            <td>{{ txn.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

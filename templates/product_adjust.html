@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h3>Adjust Stock — {{ product.name }}</h3>
+
+<form method="post">
+    {{ form.hidden_tag() }}
+
+    <div class="mb-3">
+        {{ form.delta.label }}
+        {{ form.delta(class="form-control") }}
+    </div>
+
+    <div class="mb-3">
+        {{ form.reference.label }}
+        {{ form.reference(class="form-control") }}
+    </div>
+
+    <div class="mb-3">
+        {{ form.remarks.label }}
+        {{ form.remarks(class="form-control") }}
+    </div>
+
+    <div class="mb-3">
+        {{ form.submit(class="btn btn-primary") }}
+    </div>
+</form>
+{% endblock %}

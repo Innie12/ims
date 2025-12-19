@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+<h3 class="mb-4" style="color:#F36F38; display:flex; align-items:center;">
+  <!-- Folder icon as techy SVG -->
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#F36F38" viewBox="0 0 24 24" style="margin-right:8px;">
+    <path d="M3 4h6l2 3h10v13H3V4z"/>
+  </svg>
+  Create Category
+</h3>
+
+<form method="post" class="p-4"
+      style="background: linear-gradient(145deg, #582841, #2B1E2F); border-radius:0.5rem; color:#fff;">
+  {{ form.hidden_tag() }}
+
+  <div class="mb-3">
+    {{ form.name.label(class="form-label fw-bold", style="color:#F99E4C;") }}
+    {{ form.name(class="form-control", style="border-radius:0.5rem; background-color:#2B1E2F; color:#fff; border:1px solid #F36F38;") }}
+  </div>
+
+  <div class="mb-3">
+    {{ form.description.label(class="form-label fw-bold", style="color:#F99E4C;") }}
+    {{ form.description(class="form-control", style="border-radius:0.5rem; background-color:#2B1E2F; color:#fff; border:1px solid #F36F38;") }}
+  </div>
+
+  <div class="mb-3">
+    {{ form.submit(class="btn btn-gradient") }}
+  </div>
+</form>
+
+<style>
+.btn-gradient {
+    background: linear-gradient(90deg, #CC2A49, #EF4648);
+    color: #fff;
+    border-radius: 0.5rem;
+    font-weight: 700;
+    transition: all 0.2s;
+}
+.btn-gradient:hover {
+    background: linear-gradient(90deg, #EF4648, #CC2A49);
+    color: #fff;
+}
+.form-control:focus, .form-select:focus {
+    border-color: #F36F38;
+    box-shadow: 0 0 0 0.2rem rgba(243,111,56,0.25);
+}
+</style>
+{% endblock %}

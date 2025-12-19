@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block content %}
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+<h3 class="mb-4" style="color:#F36F38; display:flex; align-items:center;">
+  <!-- Folder icon as techy SVG -->
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#F36F38" viewBox="0 0 24 24" style="margin-right:8px;">
+    <path d="M3 4h6l2 3h10v13H3V4z"/>
+  </svg>
+  Categories
+</h3>
+
+<!-- Add Category Button -->
+<a class="btn mb-3"
+   href="{{ url_for('category_new') }}"
+   style="background: linear-gradient(90deg, #CC2A49, #EF4648); color:#fff; border:none; border-radius:0.5rem; font-weight:500;">
+   <!-- Add icon -->
+   <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#fff" viewBox="0 0 24 24" style="margin-right:5px;">
+     <path d="M12 5v14m-7-7h14"/>
+   </svg>
+   Add Category
+</a>
+
+{% if categories %}
+<div class="table-responsive">
+  <table class="table align-middle"
+         style="background-color:#212B38; border-radius:0.75rem; overflow:hidden; color:#ffffff;">
+    <!-- Header -->
+    <thead style="background-color:#374658; color:#F99E4C;">
+      <tr>
+        <th class="py-3">Name</th>
+        <th class="py-3 text-center">Products</th>
+        <th class="py-3">Actions</th>
+      </tr>
+    </thead>
+
+    <!-- Body -->
+    <tbody>
+      {% for c in categories %}
+      <tr style="border-bottom:1px solid #582841; transition: background-color 0.2s;"
+          onmouseover="this.style.backgroundColor='#2B1E2F'"
+          onmouseout="this.style.backgroundColor='transparent'">
+        <td class="py-3 fw-semibold" style="color:#F36F38;">
+          {{ c.name }}
+        </td>
+
+        <td class="py-3 text-center">
+          <span class="badge px-3 py-2"
+                style="background: linear-gradient(90deg, #F99E4C, #F36F38); color:#212B38;">
+            {{ c.products|length }}
+          </span>
+        </td>
+
+        <td class="py-3">
+          <form method="post"
+                action="{{ url_for('category_delete', cid=c.id) }}"
+                style="display:inline;"
+                onsubmit="return confirm('Delete category?');">
+            <button class="btn btn-sm"
+                    style="background: linear-gradient(90deg, #CC2A49, #EF4648); color:#fff; border:none; border-radius:0.35rem;">
+              Delete
+            </button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<p style="color:#b5b5b5;">No categories found.</p>
+{% endif %}
+
+{% endblock %}

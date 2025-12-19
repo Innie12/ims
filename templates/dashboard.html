@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% block content %}
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+<h3 class="mb-4 fw-bold" style="color:#F36F38;">
+  <i class="bi bi-speedometer2"></i> Dashboard
+</h3>
+<div class="row">
+  <!-- Cards -->
+  <div class="col-md-3">
+    <div class="card p-3 mb-3 shadow-sm"
+         style="border-left:5px solid #CC2A49; 
+                background: linear-gradient(135deg, #582841, #2B1E2F); 
+                color:#fff;">
+      <h6 style="color:#F99E4C;">Total Products</h6>
+      <h2 class="fw-bold" style="color:#CC2A49;">{{ total_products }}</h2>
+    </div>
+  </div>
+
+  <div class="col-md-3">
+    <div class="card p-3 mb-3 shadow-sm"
+         style="border-left:5px solid #F99E4C; 
+                background: linear-gradient(135deg, #582841, #2B1E2F); 
+                color:#fff;">
+      <h6 style="color:#F36F38;">Total Categories</h6>
+      <h2 class="fw-bold" style="color:#F99E4C;">{{ total_categories }}</h2>
+    </div>
+  </div>
+
+  <div class="col-md-3">
+    <div class="card p-3 mb-3 shadow-sm"
+         style="border-left:5px solid #EF4648; 
+                background: linear-gradient(135deg, #582841, #2B1E2F); 
+                color:#fff;">
+      <h6 style="color:#F36F38;">Low Stock Items</h6>
+      <h2 class="fw-bold" style="color:#EF4648;">{{ low_stock }}</h2>
+    </div>
+  </div>
+</div>
+
+<div class="row mt-4">
+  <!-- Chart -->
+  <div class="col-md-8">
+    <div class="card p-3 shadow-sm"
+         style="background: linear-gradient(135deg, #582841, #2B1E2F); color:#fff;">
+      <canvas id="salesChart"></canvas>
+    </div>
+  </div>
+
+  <!-- Lowest Quantity Items -->
+  <div class="col-md-4">
+    <div class="card p-3 shadow-sm"
+         style="background: linear-gradient(135deg, #582841, #2B1E2F); color:#fff;">
+      <h5 class="mb-3" style="color:#F36F38;">⚠️ Lowest Quantity Items</h5>
+
+      <ul class="list-group" style="background-color:transparent; border:none;">
+        {% for p in low_items %}
+        <li class="list-group-item d-flex justify-content-between align-items-center mb-1"
+            style="border-radius:0.5rem; background: linear-gradient(135deg, #582841, #2B1E2F); border:none; color:#fff;">
+          <div>
+            <strong style="color:#F99E4C;">{{ p.name }}</strong><br />
+            <small style="color:#ccc;">{{ p.sku }}</small>
+          </div>
+          <span class="badge"
+                style="background: linear-gradient(90deg, #CC2A49, #EF4648); color:#fff;">
+            {{ p.quantity }}
+          </span>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</div>
+
+<script>
+const months = {{ months|tojson }};
+const qtys = {{ qtys|tojson }};
+const ctx = document.getElementById('salesChart').getContext('2d');
+
+new Chart(ctx, {
+    type: 'line',
+    data: {
+        labels: months,
+        datasets: [{
+            label: 'Out (quantity)',
+            data: qtys,
+            borderColor: '#F36F38',
+            backgroundColor: 'rgba(243,111,56,0.25)',
+            tension: 0.35,
+            fill: true,
+            pointBackgroundColor: '#CC2A49',
+            pointBorderColor: '#F99E4C',
+            pointHoverRadius: 6
+        }]
+    },
+    options: {
+        plugins: {
+            legend: {
+                labels: {
+                    color: '#fff',
+                    font: { weight: '500' }
+                }
+            }
+        },
+        scales: {
+            x: {
+                ticks: { color: '#fff' },
+                grid: { color: '#582841' }
+            },
+            y: {
+                ticks: { color: '#fff' },
+                grid: { color: '#582841' }
+            }
+        }
+    }
+});
+</script>
+
+{% endblock %}

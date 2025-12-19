@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>{{ title or 'Inventory System' }}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Custom CSS -->
+    <link
+      href="{{ url_for('static', filename='css/custom.css') }}"
+      rel="stylesheet"
+    />
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <!-- Sidebar -->
+    <nav id="sidebar">
+      <div class="sidebar-brand" style="font-size: large">
+        <i class="bi bi-gear-fill" style="margin-left: 5px"></i> INVENTORY
+        SYSTEM
+      </div>
+      <hr style="margin-top: -2px" />
+      <ul class="nav flex-column mb-auto">
+        <li>
+          <a
+            href="{{ url_for('dashboard') }}"
+            class="nav-link {% if request.endpoint == 'dashboard' %}active{% endif %}"
+          >
+            <i class="bi bi-speedometer2"></i> Dashboard
+          </a>
+        </li>
+        <li>
+          <a
+            href="{{ url_for('products') }}"
+            class="nav-link {% if request.endpoint == 'products' %}active{% endif %}"
+          >
+            <i class="bi bi-box-seam"></i> Products
+          </a>
+        </li>
+        <li>
+          <a
+            href="{{ url_for('categories') }}"
+            class="nav-link {% if request.endpoint == 'categories' %}active{% endif %}"
+          >
+            <i class="bi bi-folder2-open"></i> Categories
+          </a>
+        </li>
+        <li>
+          <a
+            href="{{ url_for('analytics') }}"
+            class="nav-link {% if request.endpoint == 'analytics' %}active{% endif %}"
+          >
+            <i class="bi bi-bar-chart-line"></i> Analytics
+          </a>
+        </li>
+        <li>
+          <a
+            href="{{ url_for('import_products') }}"
+            class="nav-link {% if request.endpoint == 'import_products' %}active{% endif %}"
+          >
+            <i class="bi bi-file-arrow-up"></i> Import CSV
+          </a>
+        </li>
+        <li>
+          <a
+            href="{{ url_for('check_low_stock') }}"
+            class="nav-link {% if request.endpoint == 'check_low_stock' %}active{% endif %}"
+          >
+            <i class="bi bi-exclamation-triangle-fill"></i> Low Stock Alerts
+          </a>
+        </li>
+      </ul>
+      {% if current_user.is_authenticated %}
+      <a
+        href="{{ url_for('logout') }}"
+        class="btn btn-outline-danger btn-logout w-100"
+      >
+        <i class="bi bi-box-arrow-right"></i> Logout
+      </a>
+      {% endif %}
+    </nav>
+
+    <!-- Main Content -->
+    <div id="content" class="p-4">
+      {% with messages = get_flashed_messages(with_categories=true) %} {% if
+      messages %} {% for category, message in messages %}
+      <div
+        class="alert alert-{{ category }} alert-dismissible fade show"
+        role="alert"
+      >
+        {{ message }}
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="alert"
+          aria-label="Close"
+        ></button>
+      </div>
+      {% endfor %} {% endif %} {% endwith %} {% block content %}{% endblock %}
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Chart Download Script -->
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // For each canvas on the page, add a download button above it
+        const canvases = document.querySelectorAll("canvas");
+
+        canvases.forEach((canvas) => {
+          // create button
+          const btn = document.createElement("button");
+          btn.innerHTML = '<i class="bi bi-download me-1"></i>Download'; // icon + short text
+          btn.className = "btn mb-2";
+          btn.style.cssText = `
+    background: linear-gradient(90deg, #CC2A49, #EF4648); 
+    color: #121212; 
+    border: none; 
+    border-radius: 0.3rem;
+    padding: 0.25rem 0.5rem;  /* internal spacing */
+    font-size: 0.8rem;        /* smaller text */
+    width: 120px;              /* can resize automatically */
+    height: 30px;             /* can resize automatically */
+`;
+
+          // insert before canvas
+          canvas.parentNode.insertBefore(btn, canvas);
+
+          // attach click event
+          btn.addEventListener("click", function () {
+            const chart =
+              canvas.chart || (canvas.chart = canvas.__chartInstance);
+            if (chart && chart.toBase64Image) {
+              const link = document.createElement("a");
+              link.href = chart.toBase64Image();
+              link.download = "chart.png";
+              link.click();
+            } else {
+              const link = document.createElement("a");
+              link.href = canvas.toDataURL("image/png");
+              link.download = "chart.png";
+              link.click();
+            }
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

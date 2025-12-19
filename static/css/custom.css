@@ -1,0 +1,199 @@
+
+/* =========================
+   GLOBAL
+========================= */
+body {
+  min-height: 100vh;
+  display: flex;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #2B1E2F, #582841);
+  color: #ffffff;
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+#sidebar {
+  min-width: 240px;
+  max-width: 240px;
+  background: linear-gradient(180deg, #582841, #3B1E2F);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  box-shadow: 2px 0 15px rgba(0, 0, 0, 0.55);
+}
+
+/* Sidebar Brand */
+#sidebar .sidebar-brand {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 1.2rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  background: linear-gradient(90deg, #F99E4C, #EF4648);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* =========================
+   SIDEBAR LINKS
+========================= */
+#sidebar .nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 500;
+  color: #f3c6b1;
+  padding: 0.75rem 1rem;
+  border-radius: 0.6rem;
+  margin-bottom: 0.35rem;
+  transition: all 0.3s ease;
+}
+
+#sidebar .nav-link:hover {
+  background: linear-gradient(90deg, #CC2A49, #EF4648);
+  color: #ffffff;
+  transform: translateX(4px);
+}
+
+#sidebar .nav-link.active {
+  background: linear-gradient(90deg, #F36F38, #F99E4C);
+  color: #2B1E2F;
+  font-weight: 600;
+}
+
+/* Divider */
+#sidebar hr {
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  margin: 1rem 0;
+}
+
+/* =========================
+   LOGOUT BUTTON
+========================= */
+#sidebar .btn-logout {
+  margin-top: auto;
+  border-radius: 0.6rem;
+  font-weight: 500;
+  background: transparent;
+  color: #F99E4C;
+  border: 1px solid #F99E4C;
+  transition: all 0.3s ease;
+}
+
+#sidebar .btn-logout:hover {
+  background: linear-gradient(90deg, #F99E4C, #EF4648);
+  color: #2B1E2F;
+}
+
+/* =========================
+   MAIN CONTENT
+========================= */
+#content {
+  flex-grow: 1;
+  padding: 2rem;
+  background: linear-gradient(135deg, #2B1E2F, #3B1E2F);
+  min-height: 100vh;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+.btn-brown {
+  background: linear-gradient(90deg, #CC2A49, #F36F38);
+  color: #ffffff;
+  border-radius: 0.6rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  border: none;
+}
+
+.btn-brown:hover {
+  background: linear-gradient(90deg, #F36F38, #F99E4C);
+  color: #2B1E2F;
+}
+
+/* =========================
+   FORM CONTROLS
+========================= */
+.form-control {
+  background-color: #3B1E2F;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.form-control:focus {
+  border-color: #F99E4C;
+  box-shadow: none;
+  background-color: #3B1E2F;
+  color: #ffffff;
+}
+
+/* =========================
+   TABLE
+========================= */
+.table {
+  color: #ffffff;
+}
+
+.table thead {
+  background: linear-gradient(90deg, #582841, #3B1E2F);
+}
+
+.table tbody tr {
+  transition: background-color 0.3s ease;
+}
+
+.table tbody tr:hover {
+  background-color: rgba(249, 158, 76, 0.15);
+}
+
+/* =========================
+   ALERTS / FLASH
+========================= */
+.alert {
+  border-radius: 0.6rem;
+  background: linear-gradient(90deg, #582841, #3B1E2F);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* =========================
+   BADGES
+========================= */
+.badge {
+  border-radius: 0.6rem;
+  font-weight: 500;
+  background: linear-gradient(90deg, #EF4648, #F36F38);
+  color: #ffffff;
+}
+
+
+/* Categories */
+.btn-brown {
+  background-color: #726EFF;   /* primary purple */
+  color: #ffffff;
+  border-radius: 0.5rem;
+  font-weight: 500;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.btn-brown:hover {
+  background-color: #5AFFE7;   /* mint hover */
+  color: #212B38;
+}
+
+/* Table alignment */
+.table th,
+.table td {
+  vertical-align: middle;
+}
+
+/* Table row hover */
+.table tbody tr:hover {
+  background-color: #374658;   /* muted dark hover */
+}
+
